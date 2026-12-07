@@ -770,6 +770,44 @@ Output:
 
 `;
 
+exports[`no-manually-wrapped-comments > invalid(26): // A comment that was wrapped by hand (with parens), so it stays\n// wrapped 1`] = `
+
+  1 | // A comment that was wrapped by hand (with parens), so it stays
+  2 | // wrapped
+
+`;
+
+exports[`no-manually-wrapped-comments > invalid(26): // A comment that was wrapped by hand (with parens), so it stays\n// wrapped 2`] = `
+
+Message:
+> 1 | // A comment that was wrapped by hand (with parens), so it stays
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid manually wrapping comments.
+  2 | // wrapped
+
+Output:
+  1 | // A comment that was wrapped by hand (with parens), so it stays wrapped
+
+`;
+
+exports[`no-manually-wrapped-comments > invalid(27): // A comment (in parens) that was wrapped by hand\n// and could be one line 1`] = `
+
+  1 | // A comment (in parens) that was wrapped by hand
+  2 | // and could be one line
+
+`;
+
+exports[`no-manually-wrapped-comments > invalid(27): // A comment (in parens) that was wrapped by hand\n// and could be one line 2`] = `
+
+Message:
+> 1 | // A comment (in parens) that was wrapped by hand
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid manually wrapping comments.
+  2 | // and could be one line
+
+Output:
+  1 | // A comment (in parens) that was wrapped by hand and could be one line
+
+`;
+
 exports[`no-manually-wrapped-comments > invalid(3):   # A YAML sentence\n  # continues on another line\n  # and ends here. 1`] = `
 
   1 |   # A YAML sentence

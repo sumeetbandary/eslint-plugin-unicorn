@@ -22,7 +22,9 @@ const structuredCommentPattern = /^(?:language=\S+|(?:end)?region(?:$|\s)|<\/?ed
 const listCommentPattern = /^(?:[*+\-]\s|\d+(?:\.|\))\s)/v;
 const separatorCommentPattern = /^[#*\-=_~]{3,}$/v;
 const urlPattern = /\bhttps?:\/\/|www\./v;
-const codeCharacters = ['`', '{', '}', '(', ')', '[', ']'];
+const codeCharacters = ['`', '{', '}', '[', ']'];
+// A parenthesis right after a word or a closing bracket is a call, not a parenthetical in prose: `foo(bar)`, `if(x)`, `)(`.
+const callPattern = /[\w$\)\]]\(/v;
 
 const getCommentText = comment => comment.value.trim();
 
@@ -38,6 +40,7 @@ const isIgnoredCommentText = text =>
 	|| listCommentPattern.test(text)
 	|| separatorCommentPattern.test(text)
 	|| urlPattern.test(text)
+	|| callPattern.test(text)
 	|| codeCharacters.some(character => text.includes(character));
 
 const getLinePrefix = (sourceCode, comment) => {

@@ -91,6 +91,18 @@ test.snapshot({
 			// {get then() {}}
 		`,
 		outdent`
+			// foo(bar)
+			// baz(qux)
+		`,
+		outdent`
+			// if(foo)
+			// bar()
+		`,
+		outdent`
+			// (a || b)(c)
+			// d
+		`,
+		outdent`
 			// This is a long comment but
 				// I don't like long lines.
 		`,
@@ -549,6 +561,14 @@ test.snapshot({
 		outdent`
 			/* This is a long comment but
 			   I don't like long lines */ const foo = 1;
+		`,
+		outdent`
+			// A comment that was wrapped by hand (with parens), so it stays
+			// wrapped
+		`,
+		outdent`
+			// A comment (in parens) that was wrapped by hand
+			// and could be one line
 		`,
 	],
 });
